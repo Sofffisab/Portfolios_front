@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { View, Text, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
 import Section from './Section';
-import { colors, palette, serifSemiStack } from '../theme';
+import { colors, palette, serifSemiStack, serifBoldStack } from '../theme';
 
 const vocal = {
   title: 'Extension vocal:',
   range: 'Mi3-Sol6',
   text:
-    'Toca las teclas luminosas para escuchar las notas reales que abarcan mi registro vocal , dsede graves calidos (Mi3) , hasta sobreagudos cristalinos (Sol6)',
+    'Toca las teclas luminosas para escuchar las notas reales que abarcan mi registro vocal, desde graves calidos (Mi3), hasta sobreagudos cristalinos (Sol6)',
   // 10 teclas repartidas entre Mi3 y Sol6
   keys: [
     { note: 'Mi3', freq: 164.81 },
@@ -66,14 +66,14 @@ export default function VocalRangeSection() {
   };
 
   return (
-    <Section id="registro-vocal" style={{ paddingVertical: 40 }}>
-      <View style={[s.panel, { padding: wide ? 40 : 22 }]}>
-        <Text style={[s.title, { fontSize: wide ? 38 : 28 }]}>
+    <Section id="registro-vocal" maxWidth={810} style={{ paddingVertical: 24 }}>
+      <View style={[s.panel, wide ? { paddingTop: 32, paddingBottom: 72, paddingHorizontal: 44 } : { padding: 22 }]}>
+        <Text style={[s.title, { fontSize: wide ? 41 : 28 }]}>
           {vocal.title} <Text style={{ color: palette.lime }}>{vocal.range}</Text>
         </Text>
-        <Text style={[s.text, { fontSize: wide ? 17 : 15 }]}>{vocal.text}</Text>
+        <Text style={[s.text, { fontSize: wide ? 19.2 : 15 }]}>{vocal.text}</Text>
 
-        <View style={[s.keys, { gap: wide ? 10 : 5 }]}>
+        <View style={[s.keys, { gap: wide ? 7 : 4, marginHorizontal: wide ? -16 : 0 }]}>
           {vocal.keys.map((k) => (
             <Pressable
               key={k.note}
@@ -82,7 +82,7 @@ export default function VocalRangeSection() {
               onPress={() => press(k)}
               style={({ hovered }) => [
                 s.key,
-                { height: wide ? 175 : 120, borderRadius: wide ? 40 : 20 },
+                { height: wide ? 160 : 120, borderRadius: wide ? 36 : 20 },
                 hovered && s.keyHover,
                 active === k.note && s.keyActive,
               ]}
@@ -96,13 +96,13 @@ export default function VocalRangeSection() {
 
 const s = StyleSheet.create({
   panel: {
-    borderRadius: 44,
+    borderRadius: 48,
     backgroundColor: palette.panel,
     boxShadow: '0 16px 40px -14px rgba(0,0,0,0.7)',
   },
   title: { fontFamily: serifSemiStack, color: colors.white },
-  text: { fontFamily: serifSemiStack, color: colors.white, lineHeight: 30, marginTop: 14 },
-  keys: { flexDirection: 'row', marginTop: 30 },
+  text: { fontFamily: serifBoldStack, color: colors.white, lineHeight: 36, marginTop: 2 },
+  keys: { flexDirection: 'row', marginTop: 14 },
   key: {
     flex: 1,
     backgroundColor: '#ffffff',

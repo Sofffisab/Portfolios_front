@@ -2,18 +2,9 @@ import { useEffect } from 'react';
 import { Platform } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import {
-  useFonts,
-  PlayfairDisplay_400Regular,
-  PlayfairDisplay_600SemiBold,
-  PlayfairDisplay_700Bold,
-} from '@expo-google-fonts/playfair-display';
-import {
-  PlusJakartaSans_400Regular,
-  PlusJakartaSans_500Medium,
-  PlusJakartaSans_600SemiBold,
-  PlusJakartaSans_700Bold,
-} from '@expo-google-fonts/plus-jakarta-sans';
+import { useFonts, PlayfairDisplay_700Bold } from '@expo-google-fonts/playfair-display';
+import { Alegreya_400Regular, Alegreya_500Medium, Alegreya_700Bold } from '@expo-google-fonts/alegreya';
+import { PlusJakartaSans_500Medium } from '@expo-google-fonts/plus-jakarta-sans';
 import HomeScreen from './src/screens/HomeScreen';
 import { colors } from './src/theme';
 
@@ -39,13 +30,11 @@ function useWebDocument() {
 export default function App() {
   useWebDocument();
   const [loaded] = useFonts({
-    PlayfairDisplay_400Regular,
-    PlayfairDisplay_600SemiBold,
     PlayfairDisplay_700Bold,
-    PlusJakartaSans_400Regular,
+    Alegreya_400Regular,
+    Alegreya_500Medium,
+    Alegreya_700Bold,
     PlusJakartaSans_500Medium,
-    PlusJakartaSans_600SemiBold,
-    PlusJakartaSans_700Bold,
   });
   if (!loaded) return null;
 

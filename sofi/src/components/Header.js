@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { View, Text, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
-import { colors, serifStack, sansMediumStack } from '../theme';
+import { colors, palette, serifStack, serifSemiStack } from '../theme';
 
 
 // Lleva la vista a la sección con ese id (nativeID), como los #anclas del HTML.
@@ -30,6 +30,7 @@ export default function Header({
   const { width } = useWindowDimensions();
   const sm = width >= 640;
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(homeId);
   const menuRef = useRef(null);
   const btnRef = useRef(null);
 
@@ -54,7 +55,7 @@ export default function Header({
 
   return (
     <View style={s.header}>
-      <View style={[s.inner, { paddingHorizontal: sm ? 32 : 16 }]}>
+      <View style={[s.inner, { paddingHorizontal: sm ? 28 : 16 }]}>
         {/* Logo */}
         <Pressable onPress={() => onSelect(homeId)} accessibilityRole="link" style={s.logo}>
           {({ hovered }) => (
@@ -62,7 +63,7 @@ export default function Header({
               <Text
                 style={[
                   s.logoText,
-                  { fontSize: sm ? 26 : 24, letterSpacing: (sm ? 26 : 24) * 0.22 },
+                  { fontSize: sm ? 30 : 26, letterSpacing: (sm ? 30 : 26) * 0.2 },
                   hovered && { color: colors.amber100 },
                 ]}
               >
@@ -102,16 +103,15 @@ export default function Header({
                   accessibilityRole="link"
                   onPress={() => {
                     setOpen(false);
+                    setActive(it.id);
                     onSelect(it.id);
                   }}
-                  style={({ hovered }) => [s.item, hovered && s.itemHover]}
+                  style={({ hovered }) => [
+                    s.item,
+                    (active === it.id || hovered) && s.itemActive,
+                  ]}
                 >
-                  {({ hovered }) => (
-                    <>
-                      <Text style={[s.itemText, hovered && { color: colors.amber200 }]}>{it.label}</Text>
-                      <Text style={[s.itemIcon, { color: it.iconColor }]}>{it.icon}</Text>
-                    </>
-                  )}
+                  <Text style={s.itemText}>{it.label}</Text>
                 </Pressable>
               ))}
             </View>
@@ -221,42 +221,33 @@ const s = StyleSheet.create({
     borderColor: 'rgba(252, 211, 77, 0.75)',
   },
 
+  // Panel negro pegado al borde derecho, como en el diseño
   dropdown: {
     position: 'absolute',
-    right: 0,
-    top: 44 + 12,
-    width: 256,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: 'rgba(252, 211, 77, 0.35)',
-    padding: 10,
-    rowGap: 4,
-    // Panel de vidrio (glass-card)
-    backgroundImage: 'linear-gradient(155deg, rgba(21, 13, 38, 0.84) 0%, rgba(12, 7, 24, 0.90) 100%)',
-    backdropFilter: 'blur(12px)',
-    WebkitBackdropFilter: 'blur(12px)',
-    boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+    right: -28,
+    top: 50,
+    width: 173,
+    minHeight: 227,
+    borderRadius: 30,
+    paddingTop: 47,
+    paddingHorizontal: 16,
+    rowGap: 17,
+    backgroundColor: palette.menuBg,
+    boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
   },
   item: {
-    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 12,
+    justifyContent: 'center',
+    height: 43,
+    borderRadius: 22,
     transitionProperty: 'background-color',
     transitionDuration: '150ms',
   },
-  itemHover: { backgroundColor: 'rgba(252, 211, 77, 0.15)' },
+  itemActive: { backgroundColor: palette.menuActive },
   itemText: {
-    fontFamily: sansMediumStack,
-    fontSize: 12,
-    lineHeight: 16,
-    letterSpacing: 12 * 0.15,
-    textTransform: 'uppercase',
-    color: colors.purple100,
-    transitionProperty: 'color',
-    transitionDuration: '150ms',
+    fontFamily: serifSemiStack,
+    fontSize: 29,
+    lineHeight: 36,
+    color: colors.white,
   },
-  itemIcon: { fontSize: 12, lineHeight: 16 },
 });

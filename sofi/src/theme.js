@@ -11,31 +11,40 @@ export const colors = {
   emerald300: '#6ee7b7',
 };
 
+// Colores tomados de las imágenes del diseño
 export const palette = {
-  card: '#5b2386',
-  cardDark: '#34175f',
-  panel: '#542b6d',
-  playOuter: '#6c1f93',
-  playInner: '#4b1672',
-  chipOuter: '#4a1380',
-  chip: '#7524b8',
-  chipRing: '#9a4fd6',
+  // Disciplinas
+  discCard: '#c080ff',
+  discCircle: '#341560',
+  // Experiencia
+  playOuter: '#5f1272',
+  playInner: '#470d52',
+  playTag: '#7f3485',
+  // Extensión vocal
+  panel: '#4f2866',
   lime: '#b6f000',
+  // Elenco y formación
+  chipOuter: '#5d0a94',
+  chipInner: '#690ca7',
+  pillOuter: '#9814f0',
+  pillInner: '#7b11c2',
+  // Menú
+  menuBg: '#090510',
+  menuActive: 'rgba(255,255,255,0.38)',
 };
 
 export const fonts = {
-  serifBold: 'PlayfairDisplay_700Bold',
-  sans: 'PlusJakartaSans_400Regular',
   sansMedium: 'PlusJakartaSans_500Medium',
 };
 
-// Fallbacks del HTML original (tailwind.config fontFamily)
-export const serifStack = `"PlayfairDisplay_700Bold", "Playfair Display", Georgia, serif`;
-export const sansStack = `"PlusJakartaSans_400Regular", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif`;
+// Tipografía del diseño: Alegreya (números old-style: "Mi3", "Sol6")
+export const serifRegularStack = `"Alegreya_400Regular", "Alegreya", Georgia, serif`;
+export const serifSemiStack = `"Alegreya_500Medium", "Alegreya", Georgia, serif`;
+export const serifBoldStack = `"Alegreya_700Bold", "Alegreya", Georgia, serif`;
+export const serifStack = serifSemiStack;
+// Números grandes de las estadísticas del hero
+export const numberStack = `"PlayfairDisplay_700Bold", "Playfair Display", Georgia, serif`;
 export const sansMediumStack = `"PlusJakartaSans_500Medium", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif`;
 
 // Colores de los destellos flotantes
 export const sparkColors = ['#ffe2b8', '#ffd166', '#ffffff', '#ffcf9e', '#f3d6ff'];
-
-export const serifRegularStack = `"PlayfairDisplay_400Regular", "Playfair Display", Georgia, serif`;
-export const serifSemiStack = `"PlayfairDisplay_600SemiBold", "Playfair Display", Georgia, serif`;

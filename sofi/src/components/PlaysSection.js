@@ -1,50 +1,49 @@
-import { View, Text, Image, Pressable, Linking, StyleSheet, useWindowDimensions } from 'react-native';
+import { View, Text, Image, StyleSheet, useWindowDimensions } from 'react-native';
 import Section from './Section';
-import { colors, palette, serifRegularStack, serifSemiStack } from '../theme';
+import { colors, palette, serifSemiStack, serifBoldStack } from '../theme';
 
 const plays = {
-  title: 'Obras de teatro',
+  title: 'Experiencia',
   items: [
     {
       tag: 'Teatro musical',
       name: 'La bella y la bestia',
-      color: '#ffb14a',
+      color: '#ffb066',
+      glow: '#d4172a',
       image: require('../../assets/obra-rosa.png'),
       text:
-        'Interpretacion teatral , presencia escenica, matices dramaticos y trabajo vocal en comedia musical clasica, donde vida y emocion y fantasia al relato',
-      url: '',
+        'Interpretacion teatral , presencia escenica, matices dramaticos y trabajo vocal en comedia musical clasica, dando vida y emocion y fantasia al relato',
     },
     {
       tag: 'Canto solista',
       name: 'The ballad of Jane Doe',
-      color: '#f6f23a',
+      color: '#d4ff3a',
+      glow: '#2a5a00',
       image: require('../../assets/obra-microfono.png'),
       text:
         'Despliegue tecnico y expresivo sobre una pieza de altisima exigencia vocal, recorriendo agudos brillantes hasta sol6 con control dramatico y teatralidad',
-      url: '',
     },
     {
       tag: 'Patinaje artistico',
       name: 'Hairspray',
-      color: '#35e0ff',
+      color: '#5eeaff',
+      glow: '#5a1a8a',
       image: require('../../assets/obra-patines.png'),
       text:
-        'Coreografia sobre ruedas con energia desbordante , giros, equilibrio y expresion corporal, vibrante al ritmo alegre y contagioso de los años 60',
-      url: '',
+        'Coreografia sobre ruedas con energia desbordante, giros, equilibrio y expresion corporal, vibrante al ritmo alegre y contagioso de los años 60',
     },
   ],
-  buttonLabel: 'Ver escena completa',
 };
 
 export default function PlaysSection() {
   const { width } = useWindowDimensions();
-  const wide = width >= 900;
+  const wide = width >= 760;
 
   return (
-    <Section id="repertorio" style={{ paddingVertical: 40 }}>
-      <Text style={[s.heading, { fontSize: wide ? 48 : 36 }]}>{plays.title}</Text>
+    <Section id="repertorio" maxWidth={730} style={{ paddingVertical: 24 }}>
+      <Text style={[s.heading, { fontSize: wide ? 41 : 34 }]}>{plays.title}</Text>
 
-      <View style={{ flexDirection: wide ? 'row' : 'column', alignItems: 'stretch', marginTop: 28, gap: 22 }}>
+      <View style={{ flexDirection: wide ? 'row' : 'column', alignItems: 'stretch', marginTop: 14, gap: 8 }}>
         {plays.items.map((p) => (
           <View key={p.name} style={[s.outer, wide && { flex: 1 }]}>
             <View style={s.inner}>
@@ -57,20 +56,15 @@ export default function PlaysSection() {
               <Text
                 style={[
                   s.name,
-                  { color: p.color },
+                  {
+                    color: p.color,
+                    textShadow: `0 0 3px ${p.glow}, 0 0 3px ${p.glow}, 1px 1px 1px ${p.glow}`,
+                  },
                 ]}
               >
                 {p.name}
               </Text>
               <Text style={s.text}>{p.text}</Text>
-
-              <Pressable
-                onPress={() => p.url && Linking.openURL(p.url)}
-                style={({ hovered }) => [s.button, hovered && s.buttonHover]}
-              >
-                <Text style={s.buttonText}>{plays.buttonLabel}</Text>
-                <Text style={s.arrow}>→</Text>
-              </Pressable>
             </View>
           </View>
         ))}
@@ -84,67 +78,43 @@ const s = StyleSheet.create({
     fontFamily: serifSemiStack,
     color: colors.white,
     textAlign: 'center',
-    textShadowColor: 'rgba(0,0,0,0.6)',
-    textShadowOffset: { width: 0, height: 2 },
-    textShadowRadius: 8,
   },
   outer: {
-    borderRadius: 30,
-    padding: 14,
+    borderRadius: 24,
+    padding: 22,
+    paddingVertical: 19,
     backgroundColor: palette.playOuter,
     boxShadow: '0 14px 34px -12px rgba(0,0,0,0.7)',
   },
   inner: {
     flex: 1,
     alignItems: 'center',
-    borderRadius: 10,
-    paddingHorizontal: 18,
-    paddingTop: 22,
-    paddingBottom: 16,
+    paddingHorizontal: 13,
+    paddingTop: 9,
+    paddingBottom: 6,
     backgroundColor: palette.playInner,
   },
   tag: {
-    position: 'absolute',
-    top: -14,
-    paddingVertical: 6,
-    paddingHorizontal: 22,
-    borderRadius: 20,
-    backgroundColor: '#7d2aa6',
+    paddingVertical: 4,
+    paddingHorizontal: 18,
+    borderRadius: 14,
+    backgroundColor: palette.playTag,
   },
-  tagText: { fontFamily: serifRegularStack, fontSize: 13, color: colors.white },
-  image: { width: 100, height: 100, marginTop: 8 },
+  tagText: { fontFamily: serifSemiStack, fontSize: 12, lineHeight: 16, color: colors.white },
+  image: { width: 90, height: 92, marginTop: 4 },
   name: {
-    fontFamily: serifSemiStack,
-    fontSize: 16,
+    fontFamily: serifBoldStack,
+    fontSize: 14,
+    lineHeight: 20,
     marginTop: 6,
     textAlign: 'center',
-    textShadowColor: 'rgba(0,0,0,0.6)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
   },
   text: {
-    flex: 1,
     fontFamily: serifSemiStack,
-    fontSize: 13,
-    lineHeight: 21,
+    fontSize: 12.3,
+    lineHeight: 23,
     color: colors.white,
-    marginTop: 10,
+    marginTop: 8,
+    alignSelf: 'stretch',
   },
-  button: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    columnGap: 8,
-    marginTop: 14,
-    paddingVertical: 5,
-    paddingHorizontal: 16,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.35)',
-    backgroundColor: '#5c1f8a',
-    transitionProperty: 'background-color',
-    transitionDuration: '150ms',
-  },
-  buttonHover: { backgroundColor: '#7a2cb0' },
-  buttonText: { fontFamily: serifSemiStack, fontSize: 11, color: colors.white },
-  arrow: { fontSize: 20, lineHeight: 22, color: colors.white },
 });

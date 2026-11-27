@@ -1,41 +1,50 @@
 import { View, Text, Image, StyleSheet, useWindowDimensions } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import Section from './Section';
-import { colors, serifRegularStack, serifSemiStack, sansMediumStack } from '../theme';
+import { colors, serifSemiStack, serifBoldStack, numberStack, sansMediumStack } from '../theme';
 
 const hero = {
-  name: 'Sofia',
   title: 'Portfolio artistico',
   question: '¿Que quiero transmitir?',
   text:
     'que me contraten, que soy una actriz multidisciplina centrada en comedia musical, que soy muy buena en todo lo que hago y tengo una gran variedad de talentos',
   photo: require('../../assets/sofia.png'),
   stats: [
-    { icon: '⛸️', n: '12', suffix: '+', label: 'AÑOS DE PATINAJE ARTISTICO', color: '#ff2d8a' },
-    { icon: '🎭', n: '9', suffix: '+', label: 'AÑOS DE TEATRO Y ESCENA', color: '#c026d3' },
-    { icon: '♫', n: '3', suffix: '+ OCT', label: 'RANGO VOCAL (MI3 A SOL6)', color: '#22d3ee' },
+    { icon: 'roller-skate', n: '12', suffix: '+', label: 'AÑOS EN PATINAJE ARTÍSTICO', color: '#ff2d8a' },
+    { icon: 'drama-masks', n: '9', suffix: '+', label: 'AÑOS EN TEATRO & ESCENA', color: '#c026d3' },
+    { icon: 'music-note', n: '3', suffix: '+ OCT', label: 'RANGO VOCAL LÍRICO & POP', color: '#22d3ee' },
   ],
 };
+
+const PHOTO_W = 320;
+const PHOTO_H = 426; // foto completa (382x509 a 320 de ancho)
 
 export default function HeroSection() {
   const { width } = useWindowDimensions();
   const wide = width >= 900;
 
   return (
-    <Section id="inicio" style={{ paddingTop: wide ? 40 : 24, paddingBottom: 48 }}>
-      <View style={{ flexDirection: wide ? 'row' : 'column-reverse', alignItems: wide ? 'center' : 'stretch' }}>
-        <View style={{ flex: wide ? 1.6 : undefined, paddingRight: wide ? 28 : 0, paddingTop: wide ? 0 : 20 }}>
-          <Text style={s.name}>{hero.name}</Text>
-          <Text style={[s.title, { fontSize: wide ? 38 : 30 }]}>{hero.title}</Text>
-          <Text style={[s.question, { fontSize: wide ? 28 : 24 }]}>{hero.question}</Text>
-          <Text style={[s.text, { fontSize: wide ? 21 : 18, lineHeight: wide ? 40 : 34 }]}>{hero.text}</Text>
+    <Section id="inicio" maxWidth={1084} style={{ paddingTop: wide ? 0 : 24 }}>
+      <View
+        style={{
+          flexDirection: wide ? 'row' : 'column-reverse',
+          alignItems: wide ? 'center' : 'center',
+          justifyContent: 'space-between',
+          columnGap: 24,
+        }}
+      >
+        <View style={{ flex: wide ? 1 : undefined, width: wide ? undefined : '100%', maxWidth: 740, paddingTop: wide ? 0 : 20 }}>
+          <Text style={[s.title, { fontSize: wide ? 40.5 : 32 }]}>{hero.title}</Text>
+          <Text style={[s.question, { fontSize: wide ? 30.5 : 24 }]}>{hero.question}</Text>
+          <Text style={[s.text, { fontSize: wide ? 25.5 : 19, lineHeight: wide ? 49 : 36 }]}>{hero.text}</Text>
 
           <View style={s.stats}>
             {hero.stats.map((st) => (
               <View key={st.label} style={s.stat}>
-                <View style={[s.statIcon, { borderColor: st.color, backgroundColor: st.color + '26' }]}>
-                  <Text style={{ fontSize: 16, color: st.color }}>{st.icon}</Text>
+                <View style={[s.statIcon, { borderColor: st.color, backgroundColor: st.color + '33' }]}>
+                  <MaterialCommunityIcons name={st.icon} size={16} color="#ffffff" />
                 </View>
-                <View>
+                <View style={{ flexShrink: 1 }}>
                   <Text style={s.statNumber}>
                     {st.n}
                     <Text style={{ color: st.color }}>{st.suffix}</Text>
@@ -47,9 +56,9 @@ export default function HeroSection() {
           </View>
         </View>
 
-        {/* Foto (PNG sin fondo: se apoya directo sobre el escenario) */}
-        <View style={[s.photoWrap, wide ? { flex: 1, height: 560 } : { height: 380 }]}>
-          <Image source={hero.photo} style={s.photo} resizeMode="cover" />
+        {/* Foto (PNG sin fondo: se apoya directo sobre el escenario). Se ve de la cabeza a los hombros. */}
+        <View style={[s.photoWrap, { width: wide ? PHOTO_W : '100%', maxWidth: PHOTO_W, height: wide ? PHOTO_H : undefined, marginTop: wide ? -36 : 0 }]}>
+          <Image source={hero.photo} style={{ width: '100%', aspectRatio: 382 / 509 }} resizeMode="cover" />
         </View>
       </View>
     </Section>
@@ -57,40 +66,40 @@ export default function HeroSection() {
 }
 
 const s = StyleSheet.create({
-  name: { fontFamily: serifSemiStack, fontSize: 22, color: colors.white },
-  title: { fontFamily: serifSemiStack, color: colors.white, marginTop: 28 },
-  question: { fontFamily: serifSemiStack, color: colors.white, marginTop: 28 },
-  text: { fontFamily: serifSemiStack, color: colors.white, marginTop: 14 },
+  title: { fontFamily: serifSemiStack, color: colors.white, lineHeight: 46 },
+  question: { fontFamily: serifSemiStack, color: colors.white, marginTop: 22, lineHeight: 36 },
+  text: { fontFamily: serifBoldStack, color: colors.white, marginTop: 14 },
 
-  stats: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 28 },
+  stats: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 24, maxWidth: 620 },
   stat: {
+    flex: 1,
+    minWidth: 180,
     flexDirection: 'row',
     alignItems: 'center',
     columnGap: 10,
-    paddingVertical: 10,
+    paddingVertical: 9,
     paddingHorizontal: 10,
-    borderRadius: 14,
+    borderRadius: 12,
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.08)',
-    backgroundColor: 'rgba(15, 8, 30, 0.78)',
+    backgroundColor: 'rgba(13, 15, 26, 0.88)',
   },
   statIcon: {
-    width: 38,
-    height: 38,
-    borderRadius: 10,
+    width: 30,
+    height: 30,
+    borderRadius: 8,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  statNumber: { fontFamily: serifSemiStack, fontSize: 26, color: colors.white },
+  statNumber: { fontFamily: numberStack, fontSize: 22, lineHeight: 26, color: colors.white },
   statLabel: {
     fontFamily: sansMediumStack,
-    fontSize: 9,
-    letterSpacing: 1,
-    color: 'rgba(255,255,255,0.7)',
-    marginTop: 2,
+    fontSize: 7.5,
+    letterSpacing: 0.6,
+    color: 'rgba(255,255,255,0.72)',
+    marginTop: 1,
   },
 
-  photoWrap: { width: '100%' },
-  photo: { width: '100%', height: '100%' },
+  photoWrap: { overflow: 'hidden' },
 });
