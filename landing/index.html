@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolios — Sofi & Nacho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+  main{flex:1;display:grid;grid-template-columns:1fr 1fr}
+  a.card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:48px 24px;text-decoration:none;transition:flex .3s,filter .3s;position:relative;overflow:hidden}
+  a.card img{width:min(200px,40vw);aspect-ratio:1;object-fit:cover;object-position:top;border-radius:50%;border:3px solid currentColor;transition:transform .35s}
+  a.card:hover img,a.card:focus-visible img{transform:scale(1.07)}
+  a.card h2{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);font-weight:700}
+  a.card p{opacity:.75;font-size:15px}
+  .go{padding:11px 26px;border-radius:999px;font-weight:500;font-size:15px;border:1.5px solid currentColor;transition:background .2s,color .2s}
+  .sofi{background:radial-gradient(circle at 50% 30%,#2a1050,#0a0612 70%);color:#f8f5ff}
+  .sofi:hover .go{background:#f8f5ff;color:#0a0612}
+  .nacho{background:#FAF8F3;color:#244C3A}
+  .nacho:hover .go{background:#244C3A;color:#FAF8F3}
+  header{position:absolute;top:0;left:0;right:0;z-index:2;text-align:center;padding:22px;pointer-events:none}
+  header span{display:inline-block;padding:8px 20px;border-radius:999px;background:#fff;color:#222;font-size:14px;font-weight:500;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+  @media(max-width:700px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}a.card{padding:70px 24px 36px;gap:14px}}
+</style>
+</head>
+<body>
+<header><span>¿Qué portfolio querés ver?</span></header>
+<main>
+  <a class="card sofi" href="/sofi/">
+    <img src="/sofi.png" alt="Sofi">
+    <h2>Sofi</h2>
+    <p>Teatro, canto, poesía y más</p>
+    <span class="go">Ver portfolio →</span>
+  </a>
+  <a class="card nacho" href="/nacho/">
+    <img src="/nacho.png" alt="Nacho">
+    <h2>Nacho</h2>
+    <p>Conocé su trabajo</p>
+    <span class="go">Ver portfolio →</span>
+  </a>
+</main>
+</body>
+</html>
